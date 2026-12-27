@@ -18,7 +18,13 @@
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "filesystem": {
-      "allowRead": ["~/.cargo", "~/.rustup"]
+      "allowRead": [
+        "~/.cargo/bin",
+        "~/.cargo/config.toml",
+        "~/.cargo/git",
+        "~/.cargo/registry",
+        "~/.rustup"
+      ]
     }
   },
   "enabledPlugins": {
