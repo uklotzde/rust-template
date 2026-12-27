@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: The rust-template authors
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "rust-template"
+description = "Template for Rust repositories."
+version = "0.0.0"
+license = "MPL-2.0"
+readme = "README.md"
+repository = "https://github.com/uklotzde/rust-template"
+keywords = []
+categories = []
+edition = "2024"
+include = ["README.md", "LICENSES/", "src/"]
+rust-version = "1.101"
+
+[lints.rust]
+let_underscore = "warn"
+missing_debug_implementations = "warn"
+rust_2018_idioms = "warn"
+unreachable_pub = "warn"
+unsafe_code = "warn"
+unused = "warn"
+
+[lints.clippy]
+pedantic = "warn"
+clone_on_ref_ptr = "warn"
+missing_const_for_fn = "warn"
+self_named_module_files = "warn"
