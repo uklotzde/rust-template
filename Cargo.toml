@@ -14,14 +14,18 @@ edition = "2024"
 include = ["README.md", "LICENSES/", "src/"]
 rust-version = "1.101"
 
+#[workspace.lints.rust]
 [lints.rust]
+elided_lifetimes_in_paths = "warn"
+explicit_outlives_requirements = "warn"
+future_incompatible = "warn"
 let_underscore = "warn"
 missing_debug_implementations = "warn"
-rust_2018_idioms = "warn"
 unreachable_pub = "warn"
 unsafe_code = "warn"
 unused = "warn"
 
+#[workspace.lints.clippy]
 [lints.clippy]
 pedantic = "warn"
 clone_on_ref_ptr = "warn"
