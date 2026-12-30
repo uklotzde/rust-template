@@ -82,6 +82,17 @@ repos:
         types: [rust]
         pass_filenames: false
         args: [--locked, --workspace, --all-targets, --, -D, warnings]
+      # Remove if the crate does not have any default features.
+      # cargo-hack checks each package separately. Otherwise, workspace members
+      # could re-enable the default features of each other.
+      - id: cargo-clippy-no-default-features
+        name: cargo-clippy (no-default-features)
+        entry: cargo hack
+        language: system
+        types: [rust]
+        pass_filenames: false
+        args:
+          [clippy, --locked, --workspace, --no-default-features, --all-targets, --, -D, warnings]
       - id: cargo-clippy-all-features
         name: cargo-clippy (all-features)
         entry: cargo clippy

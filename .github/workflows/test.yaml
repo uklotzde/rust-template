@@ -37,6 +37,9 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install cargo-hack
+        uses: taiki-e/install-action@cargo-hack
+
       - name: Check out repository
         uses: actions/checkout@v7
         with:
@@ -54,5 +57,13 @@ jobs:
       - name: Run tests
         run: cargo test --locked --workspace
 
+      # Remove if the crate does not have any default features.
+      # cargo-hack tests each package separately. Otherwise, workspace members
+      # could re-enable the default features of each other.
+      - name: Run tests (no default features)
+        run: cargo hack test --locked --workspace --no-default-features
+
+      # Remove if the crate does not have any features or if
+      # all features are enabled by default.
       - name: Run tests (all features)
         run: cargo test --locked --workspace --all-features
