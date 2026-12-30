@@ -1,6 +1,11 @@
 # SPDX-FileCopyrightText: The rust-template authors
 # SPDX-License-Identifier: CC0-1.0
 
+default_stages:
+  # Prevent that hooks run twice, triggered by both
+  # the Git commit-msg and the pre-commit hook.
+  - pre-commit
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
