@@ -64,20 +64,31 @@ repos:
     rev: v6.3.0
     hooks:
       - id: reuse
-  - repo: https://github.com/doublify/pre-commit-rust
-    rev: v1.0
-    hooks:
-      - id: fmt
-        args: [--all]
-        # Already formats the whole workspace, don't repeat this for each batch of files.
-        pass_filenames: false
-      - id: clippy
-        args: [--locked, --workspace, --all-targets, --, -D, warnings]
-      - id: clippy
-        name: clippy (all-features)
-        args: [--locked, --workspace, --all-features, --all-targets, --, -D, warnings]
   - repo: local
     hooks:
+      # The cargo commands process the whole workspace,
+      # don't repeat them for each batch of files.
+      - id: cargo-fmt
+        name: cargo-fmt
+        entry: cargo fmt
+        language: system
+        types: [rust]
+        pass_filenames: false
+        args: [--all]
+      - id: cargo-clippy
+        name: cargo-clippy
+        entry: cargo clippy
+        language: system
+        types: [rust]
+        pass_filenames: false
+        args: [--locked, --workspace, --all-targets, --, -D, warnings]
+      - id: cargo-clippy-all-features
+        name: cargo-clippy (all-features)
+        entry: cargo clippy
+        language: system
+        types: [rust]
+        pass_filenames: false
+        args: [--locked, --workspace, --all-features, --all-targets, --, -D, warnings]
       - id: cargo-doc
         name: cargo-doc
         entry: env RUSTDOCFLAGS=-Dwarnings cargo
