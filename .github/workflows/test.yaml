@@ -46,11 +46,6 @@ jobs:
         include: ${{ fromJSON(needs.toolchains.outputs.matrix) }}
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
       - name: Install Rust toolchain
         # The branch `master` requires an explicit toolchain.
         uses: dtolnay/rust-toolchain@master
@@ -59,6 +54,11 @@ jobs:
 
       - name: Install cargo-hack
         uses: taiki-e/install-action@cargo-hack
+
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Generate Cargo.lock
         run: cargo generate-lockfile
