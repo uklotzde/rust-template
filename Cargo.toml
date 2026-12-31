@@ -12,6 +12,7 @@ keywords = []
 categories = []
 edition = "2024"
 include = ["README.md", "LICENSES/", "src/"]
+# The workflow `.github/workflows/rust-toolchains.yaml` extracts the version from this line.
 rust-version = "1.101"
 
 [profile.release]
