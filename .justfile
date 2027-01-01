@@ -13,7 +13,7 @@ fmt:
 # Run clippy
 clippy:
     CARGO_BUILD_WARNINGS=deny cargo clippy --locked --workspace --no-deps --all-targets
-    CARGO_BUILD_WARNINGS=deny cargo hack clippy --locked --workspace --no-deps --no-default-features --all-targets
+    CARGO_BUILD_WARNINGS=deny cargo hack clippy --locked --workspace --no-deps --all-targets --no-default-features
     CARGO_BUILD_WARNINGS=deny cargo clippy --locked --workspace --no-deps --all-targets --all-features
 
 # Run unit tests
